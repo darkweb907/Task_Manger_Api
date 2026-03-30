@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Manager</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+width:900px;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+header h1{
+color:#333;
+}
+
+button{
+padding:10px 16px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.add-btn{
+background:#4facfe;
+color:white;
+}
+
+.add-btn:hover{
+background:#3794ff;
+}
+
+form{
+display:flex;
+gap:10px;
+margin-bottom:25px;
+}
+
+input{
+flex:1;
+padding:10px;
+border:1px solid #ddd;
+border-radius:6px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:12px;
+text-align:left;
+border-bottom:1px solid #eee;
+}
+
+th{
+background:#f5f7fa;
+}
+
+.actions{
+display:flex;
+gap:8px;
+}
+
+.edit{
+background:#ffc107;
+color:white;
+}
+
+.delete{
+background:#ff4d4d;
+color:white;
+}
+
+.complete{
+background:#28a745;
+color:white;
+}
+
+.status{
+font-weight:bold;
+color:#777;
+}
+
+footer{
+margin-top:20px;
+text-align:center;
+font-size:13px;
+color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>Task Manager</h1>
+<button class="add-btn">+ Add Task</button>
+</header>
+
+<form action="/api/tasks" method="POST">
+<input type="text" placeholder="Task title" name="task">
+<input type="text" placeholder="Description" name="description">
+<input type="date" name="dueDate">
+<button class="add-btn">Create</button>
+</form>
+
+<table>
+
+<thead>
+<tr>
+<th>Task</th>
+<th>Description</th>
+<th>Due Date</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>Study Statistics</td>
+<td>Practice permutation questions</td>
+<td>2026-03-10</td>
+<td class="status">Pending</td>
+
+<td class="actions">
+<button class="complete">Done</button>
+<button class="edit">Edit</button>
+<button class="delete">Delete</button>
+</td>
+
+</tr>
+
+<tr>
+<td>Build React Project</td>
+<td>Create dessert shopping cart</td>
+<td>2026-03-12</td>
+
+<td class="status">Pending</td>
+
+<td class="actions">
+<button class="complete">Done</button>
+<button class="edit">Edit</button>
+<button class="delete">Delete</button>
+</td>
+
+</tr>
+
+<tr>
+<td>Backend Practice</td>
+<td>Learn Node.js routing</td>
+<td>2026-03-15</td>
+
+<td class="status">Pending</td>
+
+<td class="actions">
+<button class="complete">Done</button>
+<button class="edit">Edit</button>
+<button class="delete">Delete</button>
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<footer>
+Task Manager UI • CRUD Layout
+</footer>
+
+</div>
+
+</body>
+</html>
